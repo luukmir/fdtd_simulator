@@ -15,7 +15,13 @@ void run_fdtd_1d(int nx, int max_steps, double dx, const std::string& output_pat
     std::vector<double> ex(nx, 0.0);
     std::vector<double> hy(nx, 0.0);
 
-    std::ofstream ofs("./output/output.csv");
+    std::vector<double> er(nx, 1.0);
+
+    for (int i = 75; i <= 125; ++i) {
+        er[i] = 2.1;
+    }
+
+    std::ofstream ofs(output_path);
     if (!ofs) {
         std::cerr << "Error: Could not open ./output/output.csv" << std::endl;
     }
@@ -26,7 +32,7 @@ void run_fdtd_1d(int nx, int max_steps, double dx, const std::string& output_pat
         }
 
         for (int i = 1; i < nx; ++i) {
-            ex[i] = ex[i] - (dt / (eps_0 * dx)) * (hy[i] - hy[i - 1]);
+            ex[i] = ex[i] - (dt / (eps_0 * er[i] * dx)) * (hy[i] - hy[i - 1]);
         }
 
         double t = n * dt;
@@ -35,10 +41,14 @@ void run_fdtd_1d(int nx, int max_steps, double dx, const std::string& output_pat
         double pulse = std::exp(-0.5 * std::pow((t - t0) / sigma, 2));
         ex[1] += pulse;
 
+        // double ramp = (n < 100) ? std::exp(-std::pow((n - 100.0) / 40.0, 2)) : 1.0;
+        // double sine = ramp * std::sin(2.0 * std::numbers::pi * 1e9 * n * dt);
+        // ex[1] += sine;
+
         ex[0] = ex[1];
         ex[nx-1] = ex[nx-2];
 
-        if (n % 4 == 0) {
+        if (n % 1 == 0) {
             for (int i = 0; i < nx; ++i) {
                 ofs << ex[i] << (i == nx - 1 ? "" : ",");
             }
