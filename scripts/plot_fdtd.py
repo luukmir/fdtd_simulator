@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
+plt.rcParams['animation.embed_limit'] = 30.0
 
 script_dir = Path(__file__).parent
 csv_path = script_dir.parent / "output" / "output.csv"
@@ -19,7 +20,7 @@ fig, ax = plt.subplots(figsize=(10, 5))
 line, = ax.plot([], [], lw=2, color="blue")
 
 ax.set_xlim(0, df.shape[1])
-ax.set_ylim(-1.5, 1.5)
+ax.set_ylim(-0.2, 2.0)
 ax.set_xlabel('Grid Index')
 ax.set_ylabel('Electric Field (Ex)')
 ax.grid(True, linestyle='--', alpha=0.6)
@@ -33,22 +34,23 @@ def update(frame):
     x_data = np.arange(len(y_data))
     line.set_data(x_data, y_data)
 
-    ax.set_title(f"10 FDTD Simulation - Time Step: {frame * 2}")
+    ax.set_title(f"10 FDTD Simulation - Time Step: {frame * 4}")
     return line,
 
 ani = FuncAnimation(fig, update, frames=len(df), init_func=init, blit=True, interval=30, repeat=False)
 
 from IPython.display import HTML, display
 display(HTML(ani.to_jshtml()))
+plt.close(fig)
 
-try:
-    ani.save(mp4_path,
-             writer='ffmpeg',
-             fps=60,
-             bitrate=2500,
-             extra_args=['-vcodec', 'libx264', '-pix_fmt', 'yuv420p'])
-    print("MP4 File saved to wave.mp4")
-except Exception as e:
-    print(f"ERROR OCCURED: {e}")
+# try:
+#     ani.save(mp4_path,
+#              writer='ffmpeg',
+#              fps=60,
+#              bitrate=2500,
+#              extra_args=['-vcodec', 'libx264', '-pix_fmt', 'yuv420p'])
+#     print("MP4 File saved to wave.mp4")
+# except Exception as e:
+#     print(f"ERROR OCCURED: {e}")
 
 # %%
