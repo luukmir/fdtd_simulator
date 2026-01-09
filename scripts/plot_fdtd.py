@@ -3,7 +3,9 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from IPython.display import HTML, display
 from matplotlib.animation import FuncAnimation
+
 plt.rcParams['animation.embed_limit'] = 50.0
 
 script_dir = Path(__file__).parent
@@ -11,37 +13,47 @@ csv_path = script_dir.parent / "output" / "output.csv"
 mp4_path = script_dir.parent / "output" / "wave.mp4"
 
 try:
-    df = pd.read_csv(csv_path, header=None)
+    data = pd.read_csv(csv_path, header=None)
 except FileNotFoundError:
     print('output.csv not found')
     exit()
 
-fig, ax = plt.subplots(figsize=(10, 5))
-line, = ax.plot([], [], lw=2, color="blue")
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
 
-ax.set_xlim(0, df.shape[1])
-ax.set_ylim(-2.0, 2.0)
-ax.set_xlabel('Grid Index')
-ax.set_ylabel('Electric Field Ex')
-ax.grid(True, linestyle='--', alpha=0.6)
+line1, = ax1.plot([], [], lw=2, color="blue")
+line2, = ax2.plot([], [], lw=2, color="red")
 
-ax.axvspan(75, 125, color='gray', alpha=0.3, label='SiO2')
+nx = data.shape[1]
+
+for ax in [ax1, ax2]:
+    ax.set_xlim(0, nx)
+    ax.grid(True, which='both', linestyle='--', alpha=0.6)
+    ax.axvspan(75, 125, color='gray', alpha=0.2, label='SiO2')
+
+ax1.set_ylabel('Ex [V/m]')
+ax1.set_ylim(-2.0, 2.0)
+ax2.set_ylabel('Hy [A/m]')
+ax2.set_ylim(-0.005, 0.005)
+ax2.set_xlabel('Grid Index')
 
 def init():
-    line.set_data([], [])
-    return line,
+    line1.set_data([], [])
+    line2.set_data([], [])
+    return line1, line2
 
 def update(frame):
-    y_data = df.iloc[frame]
-    x_data = np.arange(len(y_data))
-    line.set_data(x_data, y_data)
+    ex_data = data.iloc[frame * 2]
+    hy_data = data.iloc[frame * 2 +1]
+    x_data = np.arange(len(ex_data))
 
-    ax.set_title(f"FDTD Simulation - Time Step: {frame}")
-    return line,
+    line1.set_data(x_data, ex_data)
+    line2.set_data(x_data, hy_data)
 
-ani = FuncAnimation(fig, update, frames=len(df), init_func=init, blit=True, interval=20, repeat=False)
+    ax1.set_title(f"FDTD Simulation - Time Step: {frame}")
+    return line1, line2
 
-from IPython.display import HTML, display
+ani = FuncAnimation(fig, update, frames=len(data)//2, init_func=init, blit=True, interval=20, repeat=False)
+
 display(HTML(ani.to_jshtml()))
 plt.close(fig)
 
