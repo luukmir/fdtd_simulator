@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from IPython.display import HTML, display
 from matplotlib.animation import FuncAnimation
 
-plt.rcParams['animation.embed_limit'] = 50.0
+plt.rcParams['animation.embed_limit'] = 100.0
 
 script_dir = Path(__file__).parent
 csv_path = script_dir.parent / "output" / "output.csv"
@@ -18,7 +18,7 @@ except FileNotFoundError:
     print('output.csv not found')
     exit()
 
-fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8))
 
 line1, = ax1.plot([], [], lw=2, color="blue")
 line2, = ax2.plot([], [], lw=2, color="red")
@@ -26,7 +26,7 @@ line2, = ax2.plot([], [], lw=2, color="red")
 nx = data.shape[1]
 
 for ax in [ax1, ax2]:
-    ax.set_xlim(0, nx)
+    ax.set_xlim(0, nx - 2)
     ax.grid(True, which='both', linestyle='--', alpha=0.6)
     ax.axvspan(75, 125, color='gray', alpha=0.2, label='SiO2')
 
@@ -42,8 +42,8 @@ def init():
     return line1, line2
 
 def update(frame):
-    ex_data = data.iloc[frame * 2]
-    hy_data = data.iloc[frame * 2 +1]
+    ex_data = data.iloc[frame * 2, 1:(nx - 1)]
+    hy_data = data.iloc[frame * 2 + 1, 1:(nx - 1)]
     x_data = np.arange(len(ex_data))
 
     line1.set_data(x_data, ex_data)
@@ -63,7 +63,7 @@ try:
              fps=60,
              bitrate=2500,
              extra_args=['-vcodec', 'libx264', '-pix_fmt', 'yuv420p'])
-    print("MP4 File saved to wave.mp4")
+    print(f"MP4 File saved to {mp4_path}")
 except Exception as e:
     print(f"ERROR OCCURED: {e}")
 

@@ -39,15 +39,15 @@ void run_fdtd_1d(int nx, int max_steps, double dx, double ni, const std::string&
             ex[i] = ex[i] - (dt / (eps_0 * er[i] * dx)) * (hy[i] - hy[i - 1]);
         }
 
-        double t = n * dt;
-        double t0 = 30 * dt;
-        double sigma = 5 * dt;
-        double pulse = 2 * std::exp(-0.5 * std::pow((t - t0) / sigma, 2));
-        ex[1] += pulse;
+        // double t = n * dt;
+        // double t0 = 30 * dt;
+        // double sigma = 5 * dt;
+        // double pulse = 2 * std::exp(-0.5 * std::pow((t - t0) / sigma, 2));
+        // ex[1] += pulse;
 
-        // double ramp = (n < 100) ? std::exp(-std::pow((n - 100.0) / 40.0, 2)) : 1.0;
-        // double sine = ramp * 2 * std::sin(2.0 * std::numbers::pi * 1e9 * n * dt);
-        // ex[1] += sine;
+        double ramp = (n < 100) ? std::exp(-std::pow((n - 100.0) / 40.0, 2)) : 1.0;
+        double sine = ramp * 2 * std::sin(2.0 * std::numbers::pi * 1e9 * n * dt);
+        ex[1] += sine;
 
         // RBC Condition
         // ex[0] = ex[1];
