@@ -8,6 +8,11 @@ double PulseSource::get_value(double t) {
 
 double SineSource::get_value(double t) {
     double n = t / dt;
-    double ramp = (n < 100 ? std::exp(-std::pow((n - 100.0) / 40.0, 2)) : 1.0);
+    double ramp = 1.0;
+
+    if (ramp_steps > 0 && n < ramp_steps) {
+        double arg = (n - static_cast<double>(ramp_steps)) / ramp_sigma;
+        ramp = std::exp(-arg * arg);
+    }
     return ramp * std::sin(2.0 * std::numbers::pi * freq * t);
 }

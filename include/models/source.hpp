@@ -19,8 +19,10 @@ public:
 class SineSource : public Source {
 private:
     double freq, dt;
+    int ramp_steps;
+    double ramp_sigma;
 public:
-    SineSource(double freq, double dt) : freq(freq), dt(dt) {}
+    SineSource(double freq, double dt, int ramp_steps = 100, double ramp_sigma = 40.0) : freq(freq), dt(dt), ramp_steps(ramp_steps), ramp_sigma(ramp_sigma){}
     double get_value(double t) override;
 };
 
