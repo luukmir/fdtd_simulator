@@ -32,7 +32,9 @@ display_end = buffer + view_size
 for ax in [ax1, ax2]:
     ax.set_xlim(0, view_size)
     ax.grid(True, which='both', linestyle='--', alpha=0.6)
-    ax.axvspan(75, 125, color='gray', alpha=0.2, label='SiO2')
+    ax.axvspan(50, 75, color='gray', alpha=0.2, label='SiO2_1')
+    ax.axvspan(75, 125, color='lightgray', alpha=0.2, label='Si')
+    ax.axvspan(125, 150, color='gray', alpha=0.2, label='SiO2_2')
 
 ax1.set_ylabel('Ex [V/m]')
 ax1.set_ylim(-2.0, 2.0)
@@ -62,14 +64,14 @@ ani = FuncAnimation(fig, update, frames=len(data)//2, init_func=init, blit=True,
 display(HTML(ani.to_jshtml()))
 plt.close(fig)
 
-try:
-    ani.save(mp4_path,
-             writer='ffmpeg',
-             fps=60,
-             bitrate=2500,
-             extra_args=['-vcodec', 'libx264', '-pix_fmt', 'yuv420p'])
-    print(f"MP4 File saved to {mp4_path}")
-except Exception as e:
-    print(f"ERROR OCCURED: {e}")
+# try:
+#     ani.save(mp4_path,
+#              writer='ffmpeg',
+#              fps=60,
+#              bitrate=2500,
+#              extra_args=['-vcodec', 'libx264', '-pix_fmt', 'yuv420p'])
+#     print(f"MP4 File saved to {mp4_path}")
+# except Exception as e:
+#     print(f"ERROR OCCURED: {e}")
 
 # %%

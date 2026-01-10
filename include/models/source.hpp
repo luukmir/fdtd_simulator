@@ -1,5 +1,7 @@
 #pragma once
 
+#include <memory>
+
 class Source {
 public:
     virtual ~Source() {}
@@ -20,4 +22,10 @@ private:
 public:
     SineSource(double freq, double dt) : freq(freq), dt(dt) {}
     double get_value(double t) override;
+};
+
+
+struct SourcePoint {
+    int position;
+    std::unique_ptr<Source> source;
 };
