@@ -1,31 +1,20 @@
 #include "core/solver.hpp"
-#include "models/source.hpp"
-#include "utils/constant.hpp"
+#include "utils/config_parser.hpp"
+#include "iostream"
 #include <fstream>
-#include <memory>
-#include <iostream>
-#include <vector>
+
 
 int main() {
-    const int nx_view = 200;
-    const int buffer = 25;
-    const int nx_total = nx_view + (buffer * 2);
-    const double dx = 0.01;
-
-    FDTDSolver1D sim(nx_total, dx);
-
-    // Setting Matrerials
-    Material sio2("SiO2", Phys::er_sio2);
-    Material si("Si", Phys::er_si);
-    sim.set_structure(50 + buffer, 75 + buffer, sio2);
-    sim.set_structure(75 + buffer, 125 + buffer, si);
-    sim.set_structure(125 + buffer, 150 + buffer, sio2);
-
-    // Adding Sources
+    FDTDSolver1D sim(252, 0.01);
     double dt = sim.get_dt();
     std::vector<SourcePoint> sources;
-    sources.push_back({20, std::make_unique<SineSource>(1e9, dt)});
-    // sources.push_back({230, std::make_unique<SineSource>(5e8, dt)});
+
+    try {
+        ConfigParser::load_simulation("configs/setup.json", sim, sources, dt);
+    } catch (const std::exception& e) {
+        std::cerr << "Config Error: " << e.what() << std::endl;
+        return 1;
+    }
 
     std::string path = "./output/output.csv";
     std::ofstream ofs(path);
