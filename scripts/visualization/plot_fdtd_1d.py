@@ -8,9 +8,9 @@ from matplotlib.animation import FuncAnimation
 
 plt.rcParams['animation.embed_limit'] = 100.0
 
-script_dir = Path(__file__).parent
-csv_path = script_dir.parent / "output" / "output.csv"
-mp4_path = script_dir.parent / "output" / "wave.mp4"
+ROOT_DIR = Path(__file__).resolve().parents[2]
+csv_path = ROOT_DIR / "output" / "output.csv"
+mp4_path = ROOT_DIR / "output" / "wave.mp4"
 
 try:
     data = pd.read_csv(csv_path, header=None)

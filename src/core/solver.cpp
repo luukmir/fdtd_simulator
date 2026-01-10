@@ -1,5 +1,5 @@
-#include "solver.hpp"
-#include "constant.hpp"
+#include "core/solver.hpp"
+#include "utils/constant.hpp"
 #include <iostream>
 #include <vector>
 #include <fstream>
@@ -12,10 +12,12 @@ FDTDSolver1D::FDTDSolver1D(int nx, double dx) :nx(nx), dx(dx) {
     er.assign(nx, 1.0);
 }
 
-void FDTDSolver1D::set_material(int start, int end, double ni) {
-    for (int i = start; i <= end; ++i) {
-        if (i >= 0 && i < nx) er[i] = ni * ni;
-    }
+void FDTDSolver1D::set_structure(int start, int end, const Material& mat) {
+    for (int i = start; i < end; ++i) er[i] = mat.eps_r;
+}
+
+void FDTDSolver1D::add_source(int i, double val) {
+    ex[i] += val;
 }
 
 void FDTDSolver1D::update() {
@@ -31,10 +33,6 @@ void FDTDSolver1D::update() {
     old_ex_lborder = ex[1];
     ex[nx - 1] = old_ex_rborder;
     old_ex_rborder = ex[nx - 2];
-}
-
-void FDTDSolver1D::add_source(int index, double value) {
-    if (index >= 0 && index < nx) ex[index] += value;
 }
 
 void FDTDSolver1D::save_data(std::ofstream& ofs) {    for (int i = 0; i < nx; ++i) {
