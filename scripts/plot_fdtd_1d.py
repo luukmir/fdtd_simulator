@@ -24,9 +24,13 @@ line1, = ax1.plot([], [], lw=2, color="blue")
 line2, = ax2.plot([], [], lw=2, color="red")
 
 nx = data.shape[1]
+buffer = 25
+view_size = 200
+display_start = buffer
+display_end = buffer + view_size
 
 for ax in [ax1, ax2]:
-    ax.set_xlim(0, nx - 2)
+    ax.set_xlim(0, view_size)
     ax.grid(True, which='both', linestyle='--', alpha=0.6)
     ax.axvspan(75, 125, color='gray', alpha=0.2, label='SiO2')
 
@@ -41,10 +45,11 @@ def init():
     line2.set_data([], [])
     return line1, line2
 
+
 def update(frame):
-    ex_data = data.iloc[frame * 2, 1:(nx - 1)]
-    hy_data = data.iloc[frame * 2 + 1, 1:(nx - 1)]
-    x_data = np.arange(len(ex_data))
+    ex_data = data.iloc[frame * 2, display_start:display_end].values
+    hy_data = data.iloc[frame * 2 + 1, display_start:display_end].values
+    x_data = np.linspace(0, view_size, len(ex_data))
 
     line1.set_data(x_data, ex_data)
     line2.set_data(x_data, hy_data)
