@@ -1,10 +1,12 @@
 {
   "settings": {
-    "buffer": 25,
-    "dx": 0.01
+    "nx": 252,
+    "dx": 0.01,
+    "total_steps": 600,
+    "buffer": 25
   },
   "materials": [
-    { "name": "SiO2", "eps_r": 2.1, "sigma": 0.0},
+    { "name": "SiO2", "eps_r": 2.1, "sigma": 0.0 },
     { "name": "Si", "eps_r": 11.9, "sigma": 0.0 }
   ],
   "structures": [

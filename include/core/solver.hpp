@@ -15,6 +15,7 @@ private:
 
 public:
     FDTDSolver1D(int nx, double dx);
+    void initialize(int nx, double dx);
     void set_structure(int start, int end, const Material& mat);
     void add_source(int index, double value);
     void update();

@@ -13,12 +13,21 @@ public:
         const std::string& path,
         FDTDSolver1D& solver,
         std::vector<SourcePoint>& sources,
-        double dt
+        int& nx,
+        double& dx,
+        int& total_steps,
+        double& dt
     ) {
         std::ifstream ifs(path);
         json j = json::parse(ifs);
 
-        int buffer = j["settings"]["buffer"];
+        int buffer = j["settings"]["buffer"].get<int>();
+        nx = j["settings"]["nx"].get<int>();
+        dx = j["settings"]["dx"].get<double>();
+        total_steps = j["settings"]["total_steps"].get<int>();
+
+        solver.initialize(nx, dx);
+        dt = solver.get_dt();
 
         std::map<std::string, Material> mat_lib;
         for (const auto& m : j["materials"]) {
