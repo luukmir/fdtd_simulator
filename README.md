@@ -1,4 +1,4 @@
-# FDTD Simulator (`fdtd_simulator`)
+# 1D-FDTD Simulator (`1d-fdtd-sim`)
 
 C++20 による **1次元 FDTD（Finite-Difference Time-Domain：時間領域差分）法** の電磁界伝播シミュレータと、Python（Matplotlib）を用いた可視化スクリプト群です。
 
