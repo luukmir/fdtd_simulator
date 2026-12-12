@@ -40,7 +40,7 @@ flowchart LR
 ## ディレクトリ構成
 
 ```text
-fdtd_simulator/
+1d-fdtd-sim/
 ├── CMakeLists.txt                  # CMake ビルド設定 (C++20)
 ├── configs/
 │   └── setup.json                  # シミュレーション条件・構造・波源の定義例
