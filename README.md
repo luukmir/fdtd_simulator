@@ -126,3 +126,9 @@ pip install -r requirements.txt
 - 導電率 $\sigma$ を考慮した損失媒質への対応
 - PML（Perfectly Matched Layer）吸収境界条件の導入
 - 2次元（TM / TE モード）FDTD ソルバへの拡張
+
+---
+
+## ライセンス
+
+[MIT License](LICENSE)
